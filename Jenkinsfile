@@ -13,13 +13,13 @@ pipeline {
     stages {
         stage('Build & Test') {
             steps {
-                sh 'mvn clean package'
+                bat 'mvn clean package'
             }
         }
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t $IMAGE:$BUILD_NUMBER -t $IMAGE:latest .'
+                bat 'docker build -t %IMAGE%:%BUILD_NUMBER% -t %IMAGE%:latest .'
             }
         }
 
@@ -29,15 +29,15 @@ pipeline {
                     credentialsId: 'dockerhub-creds',
                     usernameVariable: 'DH_USER',
                     passwordVariable: 'DH_PASS')]) {
-                    sh 'echo $DH_PASS | docker login -u $DH_USER --password-stdin'
-                    sh 'docker push $IMAGE:$BUILD_NUMBER'
-                    sh 'docker push $IMAGE:latest'
+                    bat 'echo %DH_PASS%| docker login -u %DH_USER% --password-stdin'
+                    bat 'docker push %IMAGE%:%BUILD_NUMBER%'
+                    bat 'docker push %IMAGE%:latest'
                 }
             }
         }
     }
 
     post {
-        always { sh 'docker logout' }
+        always { bat 'docker logout' }
     }
 }
