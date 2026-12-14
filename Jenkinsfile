@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        IMAGE = 'YOURDOCKERHUBUSER/sujan'
+        IMAGE = 'sujan06481/sujan'
     }
 
     stages {
